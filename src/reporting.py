@@ -256,7 +256,7 @@ SUB = ParagraphStyle("Sub", parent=BODY, alignment=TA_CENTER, textColor=colors.H
 CELL = ParagraphStyle("cell", parent=BODY, fontSize=7.6, leading=9.4, spaceAfter=0)
 
 
-AUTHOR = "Aman"
+AUTHOR = "Aman Lenka"
 
 # IEEE-style references, numbered in order of first citation in the research paper.
 REFERENCES = [
