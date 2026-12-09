@@ -256,6 +256,47 @@ SUB = ParagraphStyle("Sub", parent=BODY, alignment=TA_CENTER, textColor=colors.H
 CELL = ParagraphStyle("cell", parent=BODY, fontSize=7.6, leading=9.4, spaceAfter=0)
 
 
+AUTHOR = "Aman"
+
+# IEEE-style references, numbered in order of first citation in the research paper.
+REFERENCES = [
+    "S. Chopra and P. Meindl, <i>Supply Chain Management: Strategy, Planning, and Operation</i>, 6th ed. Boston, MA, USA: Pearson, 2016.",
+    "M. T. Melo, S. Nickel, and F. Saldanha-da-Gama, “Facility location and supply chain management – A review,” <i>Eur. J. Oper. Res.</i>, vol. 196, no. 2, pp. 401–412, 2009, doi: 10.1016/j.ejor.2008.05.007.",
+    "J. W. Tukey, <i>Exploratory Data Analysis</i>. Reading, MA, USA: Addison-Wesley, 1977.",
+    "R. W. Sinnott, “Virtues of the haversine,” <i>Sky and Telescope</i>, vol. 68, no. 2, p. 159, 1984.",
+    "S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, “Leakage in data mining: Formulation, detection, and avoidance,” <i>ACM Trans. Knowl. Discov. Data</i>, vol. 6, no. 4, Art. no. 15, 2012, doi: 10.1145/2382577.2382579.",
+    "F. Pedregosa <i>et al.</i>, “Scikit-learn: Machine learning in Python,” <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.",
+    "W. McKinney, “Data structures for statistical computing in Python,” in <i>Proc. 9th Python in Science Conf. (SciPy 2010)</i>, 2010, pp. 56–61.",
+    "W. H. Kruskal and W. A. Wallis, “Use of ranks in one-criterion variance analysis,” <i>J. Amer. Statist. Assoc.</i>, vol. 47, no. 260, pp. 583–621, 1952.",
+    "M. Tomczak and E. Tomczak, “The need to report effect size estimates revisited. An overview of some recommended measures of effect size,” <i>Trends Sport Sci.</i>, vol. 21, no. 1, pp. 19–25, 2014.",
+    "C. Spearman, “The proof and measurement of association between two things,” <i>Amer. J. Psychol.</i>, vol. 15, no. 1, pp. 72–101, 1904.",
+    "K. Pearson, “On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling,” <i>London, Edinburgh, Dublin Philos. Mag. J. Sci.</i>, ser. 5, vol. 50, no. 302, pp. 157–175, 1900.",
+    "H. Cramér, <i>Mathematical Methods of Statistics</i>. Princeton, NJ, USA: Princeton Univ. Press, 1946.",
+    "P. Virtanen <i>et al.</i>, “SciPy 1.0: Fundamental algorithms for scientific computing in Python,” <i>Nature Methods</i>, vol. 17, pp. 261–272, 2020, doi: 10.1038/s41592-019-0686-2.",
+    "J. Pearl, <i>Causality: Models, Reasoning, and Inference</i>, 2nd ed. Cambridge, U.K.: Cambridge Univ. Press, 2009.",
+    "L. Breiman, “Random forests,” <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, 2001, doi: 10.1023/A:1010933404324.",
+    "J. H. Friedman, “Greedy function approximation: A gradient boosting machine,” <i>Ann. Statist.</i>, vol. 29, no. 5, pp. 1189–1232, 2001.",
+    "T. Hastie, R. Tibshirani, and J. Friedman, <i>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</i>, 2nd ed. New York, NY, USA: Springer, 2009.",
+    "A. Fisher, C. Rudin, and F. Dominici, “All models are wrong, but many are useful: Learning a variable’s importance by studying an entire class of prediction models simultaneously,” <i>J. Mach. Learn. Res.</i>, vol. 20, no. 177, pp. 1–81, 2019.",
+    "S. P. Lloyd, “Least squares quantization in PCM,” <i>IEEE Trans. Inf. Theory</i>, vol. 28, no. 2, pp. 129–137, 1982, doi: 10.1109/TIT.1982.1056489.",
+    "P. J. Rousseeuw, “Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,” <i>J. Comput. Appl. Math.</i>, vol. 20, pp. 53–65, 1987, doi: 10.1016/0377-0427(87)90125-7.",
+    "R. T. Marler and J. S. Arora, “Survey of multi-objective optimization methods for engineering,” <i>Struct. Multidiscip. Optim.</i>, vol. 26, no. 6, pp. 369–395, 2004, doi: 10.1007/s00158-003-0368-6.",
+]
+REF_STYLE = ParagraphStyle("ref", parent=BODY, fontSize=8.2, leading=10.6, leftIndent=22,
+                           firstLineIndent=-22, spaceAfter=3)
+
+
+def references_block(sources=None, heading="References", style=None):
+    """IEEE reference list numbered 1..n in citation order.
+
+    ``sources`` lists 1-based indices into REFERENCES in the order a document first
+    cites them; the list is renumbered so every document has its own [1]..[n].
+    """
+    idx = sources or range(1, len(REFERENCES) + 1)
+    return [P(heading, style or H1)] + [P(f"[{i}]&nbsp;&nbsp;{REFERENCES[n - 1]}", REF_STYLE)
+                                       for i, n in enumerate(idx, 1)]
+
+
 def P(t, s=BODY):
     return Paragraph(t, s)
 
@@ -338,10 +379,11 @@ def research_paper(d, figs):
     path = config.REPORT_DIR / "Nassau_Candy_Research_Paper.pdf"
     doc = SimpleDocTemplate(str(path), pagesize=letter, leftMargin=0.75 * inch,
                             rightMargin=0.75 * inch, topMargin=0.7 * inch, bottomMargin=0.75 * inch,
-                            title="Nassau Candy Factory Reallocation - Research Paper")
+                            title="Nassau Candy Factory Reallocation - Research Paper", author=AUTHOR)
     st = []
     st += [P("Factory Reallocation &amp; Shipping Optimization for Nassau Candy Distributor", TITLE),
            P("A counterfactual, risk-aware decision-intelligence system — technical research paper", SUB),
+           P(f"<b>{AUTHOR}</b>", SUB),
            P(f"Supply Chain Data Science · {date.today():%B %Y}", SUB), Spacer(1, 10)]
 
     st += [P("Abstract", H2), P(
@@ -369,7 +411,8 @@ def research_paper(d, figs):
         "configurations, (ii) simulate reassignment scenarios and quantify their operational and "
         "financial impact before execution, and (iii) receive ranked, risk-flagged recommendations. "
         "We frame this as a counterfactual prediction problem followed by a multi-objective "
-        "selection problem with explicit, adjustable cost assumptions."),
+        "selection problem with explicit, adjustable cost assumptions, in the tradition of "
+        "supply-chain network design and facility-location planning [1], [2]."),
         P("Four KPIs are tracked throughout: <b>Lead Time Reduction (%)</b> (operational gain), "
           "<b>Profit Impact Stability</b> (financial safety), <b>Scenario Confidence Score</b> "
           "(reliability) and <b>Recommendation Coverage</b> (scalability).")]
@@ -411,7 +454,7 @@ def research_paper(d, figs):
         f"Standard 5 d). ShiftYears is statistically unrelated to ship mode, factory, region or "
         f"product (Cramér's V ≤ 0.04), and every model trained on the raw target scores R² ≈ 0. "
         f"After reconstruction we audit negatives (0), zeros ({a['outliers']['rows_zero']}, kept as "
-        f"same-day dispatch) and extremes: the IQR fence ({a['outliers']['upper_fence']:.1f} days) "
+        f"same-day dispatch) and extremes: the Tukey IQR fence [3] ({a['outliers']['upper_fence']:.1f} days) "
         f"removes {a['outliers']['rows_removed_total']} rows at 12 days. "
         f"<b>This reconstruction is the single most important assumption in the study</b> and is "
         f"flagged as such in the dashboard."),
@@ -421,27 +464,28 @@ def research_paper(d, figs):
     # ---------------- Features
     st += [P("3. Feature engineering", H1), P(
         "Destinations are mapped to postal-code centroids (US ZIP, Canadian FSA → city centre) with "
-        "state/province centroids as fallback; Haversine distance is computed from the assigned "
+        "state/province centroids as fallback; Haversine great-circle distance [4] is computed from the assigned "
         "origin factory and, counterfactually, from all five candidates. Financial features "
         "(UnitPrice, UnitCost, GrossMarginPct, ProfitPerUnit) use guarded division; calendar "
         "features (month, quarter, weekday) and route identifiers (Factory → Region, Factory → State) "
         "are added. A <i>Delayed</i> flag marks lines slower than their ship mode's 75th percentile; "
         "it is used for diagnostics and clustering only, never as a model input. Identifiers, Ship "
-        "Date and target-derived aggregates are excluded from every feature matrix; scaling and "
-        "one-hot encoding are fit inside training folds via a scikit-learn ColumnTransformer + Pipeline.")]
+        "Date and target-derived aggregates are excluded from every feature matrix to prevent "
+        "target leakage [5]; scaling and one-hot encoding are fit inside training folds via a "
+        "scikit-learn [6] ColumnTransformer + Pipeline, with data handling in pandas [7].")]
 
     # ---------------- Diagnostics
     kw = d["kw"][["Factor", "Groups", "KruskalH", "KruskalP", "EtaSquaredH"]]
     chi = d["chi"]
     st += [P("4. Statistical diagnostics", H1), P(
-        f"Kruskal–Wallis tests show Ship Mode separates lead time strongly (η²<sub>H</sub> = "
+        f"Kruskal–Wallis tests [8] show Ship Mode separates lead time strongly (η²<sub>H</sub> [9] = "
         f"{kw.iloc[0]['EtaSquaredH']:.3f}); factory, region, division and product effects are "
         f"negligible (η²<sub>H</sub> &lt; 0.002) even where p-values are small because n is large. "
-        f"Spearman correlation between distance and lead time is ρ = "
+        f"Spearman rank correlation [10] between distance and lead time is ρ = "
         f"{d['spear'].iloc[0]['SpearmanRho']:.3f} overall and |ρ| &lt; 0.09 within every ship mode. "
-        f"Chi-square tests on the delay flag give Cramér's V = "
+        f"Pearson chi-square tests [11] on the delay flag give Cramér's V [12] = "
         f"{chi.set_index('Factor').loc['Ship Mode', 'CramersV']:.3f} for ship mode and ≤ 0.03 for "
-        f"factory, region and division.")]
+        f"factory, region and division. All tests use SciPy [13].")]
     st.append(table(kw, widths=[1.5 * inch, 0.7 * inch, 1.2 * inch, 1.4 * inch, 1.2 * inch],
                     fmt={"KruskalH": f1, "KruskalP": lambda x: f"{x:.2e}", "EtaSquaredH": lambda x: f"{x:.4f}"}))
     st.append(Spacer(1, 6))
@@ -453,12 +497,14 @@ def research_paper(d, figs):
     # ---------------- Modelling
     ident = s["identifiability"]
     st += [P("5. Predictive modelling", H1), P(
-        f"<b>Identifiability.</b> {ident['verdict']} We therefore benchmark two specifications on "
+        f"<b>Identifiability.</b> {ident['verdict']} Answering a 'what if' question requires the "
+        f"intervened variable to be separable from its confounders [14]. We therefore benchmark two specifications on "
         f"identical 5-fold GroupKFold splits (groups = Order ID, so lines of one order never "
         f"straddle train and test): the <i>Literal Spec Baseline</i> (Product Name, Origin Factory, "
         f"Region, Ship Mode) and the <i>Counterfactual-Safe Spatial Spec</i> (Origin Factory, "
         f"DistanceKm, Region, State/Province, Ship Mode, Division, Units, OrderMonth). Each is fit "
-        f"with LinearRegression, RandomForestRegressor and GradientBoostingRegressor, alongside a "
+        f"with LinearRegression, RandomForestRegressor [15] and GradientBoostingRegressor [16], "
+        f"evaluated by K-fold cross-validation [17], alongside a "
         f"global-mean and a ship-mode-mean reference.")]
     bt = bench[["Spec", "Model", "RMSE", "MAE", "R2"]].copy()
     st.append(table(bt, widths=[2.2 * inch, 2.0 * inch, 0.8 * inch, 0.8 * inch, 0.8 * inch],
@@ -480,7 +526,7 @@ def research_paper(d, figs):
                     fmt={"RMSE": f3, "MAE": f3, "R2": f3}))
     st.append(P("Per-ship-mode errors: within a ship mode the model explains at most ~5% of variance; "
                 "the residual is essentially irreducible noise given the available fields.", SMALL))
-    st.append(fig(figs["imp"], 6.6, "Figure 5. Held-out permutation importance. Origin Factory and "
+    st.append(fig(figs["imp"], 6.6, "Figure 5. Held-out permutation importance [15], [18]. Origin Factory and "
                   "DistanceKm contribute almost nothing; the small State/Province and OrderMonth effects "
                   "are destination- and calendar-specific (OrderMonth may partly reflect month-length "
                   "residue of the date-shift reconstruction)."))
@@ -491,7 +537,7 @@ def research_paper(d, figs):
     # ---------------- Clustering
     cl = s["clustering"]
     st += [P("6. Two-level route and product segmentation", H1), P(
-        f"K-Means on standardised features with k chosen by silhouette over {{3, 4, 5, 6}}. Because "
+        f"K-Means [19] on standardised features with k chosen by the silhouette coefficient [20] over {{3, 4, 5, 6}}. Because "
         f"raw route lead time mostly reflects ship-mode mix, clusters use the <i>ship-mode-adjusted</i> "
         f"lead time (actual − ship-mode mean) and the ship-mode-relative delay rate. "
         f"<b>Route level</b> (Factory → State, ≥ 10 orders; {cl['route_low_volume']} low-volume routes "
@@ -544,7 +590,7 @@ def research_paper(d, figs):
     st.append(P(
         "<b>Scoring.</b> For each candidate: Lead Time Reduction % = (pred<sub>current</sub> − "
         "pred<sub>candidate</sub>) / pred<sub>current</sub>; Risk Reduction = distance reduction %; "
-        "Profit Impact = change in net profit / baseline net profit. Each is min-max normalised and combined as "
+        "Profit Impact = change in net profit / baseline net profit. Each is min-max normalised and combined by weighted-sum scalarisation [21] as "
         "<i>Score = w · ½(LT + Risk) + (1 − w) · Profit</i> with the Speed-vs-Profit weight w ∈ [0, 1]. "
         "A slice is reassigned only if its best candidate scores above the current factory. "
         "<b>Confidence</b> = 0.4 · √min(1, orders/30) + 0.4 · exp(−fold SD / 0.25) + 0.2 · capability "
@@ -617,8 +663,9 @@ def research_paper(d, figs):
         "calls. The pytest suite (30+ tests) asserts the 100% factory join, date-format verdict, "
         "financial identity, leakage exclusions, grouped folds, counterfactual consistency, economic "
         "neutrality of the current assignment and KPI ranges.")]
-    doc.build(st, onFirstPage=_footer("Nassau Candy · Research Paper"),
-              onLaterPages=_footer("Nassau Candy · Research Paper"))
+    st += references_block()
+    doc.build(st, onFirstPage=_footer(f"{AUTHOR} · Nassau Candy · Research Paper"),
+              onLaterPages=_footer(f"{AUTHOR} · Nassau Candy · Research Paper"))
     log.info("wrote %s", path)
     return path
 
@@ -636,9 +683,10 @@ def executive_summary(d, figs):
     path = config.REPORT_DIR / "Nassau_Candy_Executive_Summary.pdf"
     doc = SimpleDocTemplate(str(path), pagesize=letter, leftMargin=0.75 * inch,
                             rightMargin=0.75 * inch, topMargin=0.7 * inch, bottomMargin=0.75 * inch,
-                            title="Nassau Candy Factory Reallocation - Executive Summary")
+                            title="Nassau Candy Factory Reallocation - Executive Summary", author=AUTHOR)
     st = [P("Factory Reallocation &amp; Shipping Optimization", TITLE),
-          P(f"Executive Summary · Nassau Candy Distributor · {date.today():%B %Y}", SUB), Spacer(1, 8)]
+          P(f"Executive Summary · Nassau Candy Distributor · {date.today():%B %Y}", SUB),
+          P(f"Prepared by <b>{AUTHOR}</b>", SUB), Spacer(1, 8)]
     st += [P("Bottom line", H2), P(
         f"Re-sourcing chocolate by region can cut average shipping distance by "
         f"<b>{k['distance_reduction_pct']:.0f}%</b> and lift estimated net profit to "
@@ -661,6 +709,12 @@ def executive_summary(d, figs):
         "but true dispatch timestamps should be captured to confirm it.",
     ]:
         st.append(P("• " + t))
+    st.append(P(
+        "<i>Method.</i> Lead-time drivers were tested with Kruskal–Wallis tests [3]; counterfactual "
+        "lead times come from a gradient-boosting model [4] validated by grouped 5-fold "
+        "cross-validation; reallocation options follow standard supply-chain network-design and "
+        "facility-location practice [1], [2]. Full detail is in the accompanying research paper.",
+        SMALL))
     st += [P("Recommended actions", H2)]
     t = low.sort_values("ProfitDelta", ascending=False)[
         ["Product Name", "Region", "CurrentFactory", "RecommendedFactory", "DistanceReductionPct",
@@ -697,8 +751,9 @@ def executive_summary(d, figs):
               "Pursue lead-time goals through ship-mode policy, not plant reassignment.",
               "Use the Streamlit dashboard to test priorities and assumptions before each decision."]:
         st.append(P("• " + t))
-    doc.build(st, onFirstPage=_footer("Nassau Candy · Executive Summary"),
-              onLaterPages=_footer("Nassau Candy · Executive Summary"))
+    st += references_block([1, 2, 8, 16], style=H2)
+    doc.build(st, onFirstPage=_footer(f"{AUTHOR} · Nassau Candy · Executive Summary"),
+              onLaterPages=_footer(f"{AUTHOR} · Nassau Candy · Executive Summary"))
     log.info("wrote %s", path)
     return path
 

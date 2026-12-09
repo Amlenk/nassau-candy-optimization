@@ -1,5 +1,7 @@
 # Nassau Candy: Factory Reallocation & Shipping Optimization Recommendation System
 
+Author: **Aman**
+
 This is an end-to-end decision system for Nassau Candy Distributor. It runs in five steps:
 
 1. Audit the order data.
