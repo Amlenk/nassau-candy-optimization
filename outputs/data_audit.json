@@ -1,0 +1,196 @@
+{
+  "schema": {
+    "rows": 10194,
+    "columns": 18,
+    "missing_columns": [],
+    "extra_columns": [],
+    "missing_values_by_column": {},
+    "total_missing_values": 0,
+    "duplicate_rows": 0,
+    "duplicate_row_ids": 0,
+    "unique_order_ids": 8549,
+    "unique_customers": 5044,
+    "row_id_is_unique_line_key": true,
+    "lines_per_order_distribution": {
+      "1": 7176,
+      "2": 1152,
+      "3": 178,
+      "4": 35,
+      "5": 8
+    },
+    "granularity": "one row = one order line (Order ID x Product); Row ID is the unique line key",
+    "countries": {
+      "United States": 9994,
+      "Canada": 200
+    },
+    "regions": {
+      "Pacific": 3253,
+      "Atlantic": 2986,
+      "Interior": 2335,
+      "Gulf": 1620
+    },
+    "ship_modes": {
+      "Standard Class": 6120,
+      "Second Class": 1979,
+      "First Class": 1548,
+      "Same Day": 547
+    },
+    "divisions": {
+      "Chocolate": 9844,
+      "Other": 310,
+      "Sugar": 40
+    },
+    "n_products": 15,
+    "n_states_provinces": 59
+  },
+  "date_formats": {
+    "Order Date": {
+      "rows_not_matching_pattern": 0,
+      "rows_field1_gt_12": 6064,
+      "rows_field2_gt_12": 0,
+      "max_field1": 31,
+      "max_field2": 12,
+      "verdict": "DD-MM-YYYY (unambiguous: field 1 exceeds 12, field 2 never does)"
+    },
+    "Ship Date": {
+      "rows_not_matching_pattern": 0,
+      "rows_field1_gt_12": 6173,
+      "rows_field2_gt_12": 0,
+      "max_field1": 31,
+      "max_field2": 12,
+      "verdict": "DD-MM-YYYY (unambiguous: field 1 exceeds 12, field 2 never does)"
+    }
+  },
+  "date_parse_nat_counts": {
+    "Order Date": 0,
+    "Ship Date": 0
+  },
+  "financials": {
+    "identity": "Gross Profit == Sales - Cost",
+    "tolerance_usd": 0.01,
+    "rows_violating_identity": 0,
+    "max_abs_residual": 7.105427357601002e-15,
+    "rows_units_le_0": 0,
+    "rows_sales_le_0": 0,
+    "rows_cost_lt_0": 0,
+    "rows_negative_gross_profit": 0,
+    "total_sales": 141783.63,
+    "total_cost": 48340.83,
+    "total_gross_profit": 93442.79999999999
+  },
+  "factory_join": {
+    "csv_product_names": [
+      "Everlasting Gobstopper",
+      "Fizzy Lifting Drinks",
+      "Fun Dip",
+      "Hair Toffee",
+      "Kazookles",
+      "Laffy Taffy",
+      "Lickable Wallpaper",
+      "Nerds",
+      "SweeTARTS",
+      "Wonka Bar - Fudge Mallows",
+      "Wonka Bar - Milk Chocolate",
+      "Wonka Bar - Nutty Crunch Surprise",
+      "Wonka Bar - Triple Dazzle Caramel",
+      "Wonka Bar -Scrumdiddlyumptious",
+      "Wonka Gum"
+    ],
+    "csv_divisions": [
+      "Chocolate",
+      "Other",
+      "Sugar"
+    ],
+    "products_matching_exactly_before_normalisation": 15,
+    "products_in_reference": 15,
+    "unmapped_rows": 0,
+    "match_rate": 1.0,
+    "division_label_discrepancies": [
+      {
+        "Product Name": "Fizzy Lifting Drinks",
+        "Division": "Sugar",
+        "Reference Division": "Other"
+      }
+    ]
+  },
+  "lead_time": {
+    "raw_lead_time_days": {
+      "min": 904,
+      "max": 1642,
+      "mean": 1320.8418677653522,
+      "median": 1274.0,
+      "rows_negative": 0,
+      "rows_zero": 0,
+      "rows_over_365": 10194
+    },
+    "order_date_range": [
+      "2024-01-02",
+      "2025-12-31"
+    ],
+    "ship_date_range": [
+      "2026-06-30",
+      "2030-06-28"
+    ],
+    "diagnosis": "100% of rows have raw lead times between 2.5 and 4.5 years. Values cluster at 365*k + offset (k in 2..4), i.e. ship dates carry a systematic year shift plus a constant calendar offset, not real transit time.",
+    "shift_years_distribution": {
+      "2": 2051,
+      "3": 4764,
+      "4": 3379
+    },
+    "leap_day_crossings": {
+      "0": 2824,
+      "1": 7370
+    },
+    "estimated_calendar_offset_days": 173,
+    "reconstructed_range": [
+      0,
+      12
+    ],
+    "reconstructed_median_by_ship_mode": {
+      "First Class": 3.0,
+      "Same Day": 1.0,
+      "Second Class": 4.0,
+      "Standard Class": 5.0
+    },
+    "ship_mode_ordering_validates": true
+  },
+  "outliers": {
+    "rows_negative": 0,
+    "rows_zero": 220,
+    "zero_note": "0-day lead times are legitimate (same-day dispatch) and are kept",
+    "q1": 3.0,
+    "q3": 6.0,
+    "iqr": 3.0,
+    "upper_fence": 10.5,
+    "rows_removed_negative": 0,
+    "rows_removed_domain_bound": 0,
+    "rows_removed_iqr": 2,
+    "rows_removed_total": 2,
+    "removed_values": {
+      "12": 2
+    },
+    "rows_after": 10192,
+    "rule": "drop if LeadTimeDays < 0, > 30 (domain bound) or > Q3 + 1.5*IQR"
+  },
+  "final_rows": 10192,
+  "features": {
+    "geocoding": {
+      "rows_postal_centroid": 10192,
+      "rows_state_centroid_fallback": 0,
+      "rows_unresolved": 0,
+      "external_api_calls": 0
+    },
+    "delay_threshold_p75_by_ship_mode": {
+      "First Class": 4.0,
+      "Same Day": 1.0,
+      "Second Class": 5.0,
+      "Standard Class": 6.0
+    },
+    "distance_km": {
+      "min": 12.484211626252696,
+      "mean": 2008.3545827455664,
+      "max": 5137.904233529951
+    },
+    "rows_already_at_nearest_factory": 3227
+  }
+}

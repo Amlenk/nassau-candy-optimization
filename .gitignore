@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+# outputs/, artifacts/ and reports/ are committed on purpose:
+# the Streamlit Cloud app reads the precomputed artefacts.

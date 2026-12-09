@@ -1,0 +1,79 @@
+Term,Coefficient
+cat__Ship Mode_Same Day,-2.5988878504003563
+cat__Ship Mode_Standard Class,2.380882020118237
+cat__State/Province_Newfoundland and Labrador,1.3298782247231604
+cat__State/Province_Vermont,-1.2924358594918681
+cat__State/Province_District of Columbia,1.0882756531318716
+cat__State/Province_New Brunswick,-0.9292634921632409
+cat__State/Province_Ontario,-0.9096098711454962
+cat__State/Province_Nova Scotia,-0.8665400932983529
+cat__State/Province_Manitoba,-0.8389871105599729
+cat__State/Province_Alberta,0.7750074477326535
+cat__State/Province_Wyoming,-0.6096921342271616
+cat__Ship Mode_Second Class,0.6080166763359414
+cat__State/Province_Minnesota,0.5179306886932409
+cat__State/Province_Utah,0.48246449307796063
+cat__State/Province_South Dakota,0.45307631205551324
+cat__State/Province_North Dakota,-0.44813704313359354
+cat__State/Province_British Columbia,-0.42682089605958307
+cat__State/Province_Idaho,-0.39578527903876437
+cat__Ship Mode_First Class,-0.390010846170569
+cat__State/Province_Nebraska,-0.35817661676108653
+cat__State/Province_Missouri,0.3481228839175041
+cat__State/Province_Maine,0.3104204509484501
+cat__State/Province_Delaware,0.30988761000343423
+cat__State/Province_New Mexico,0.29742979120744356
+cat__State/Province_Connecticut,0.2894356961319827
+cat__State/Province_Colorado,-0.2713573433590717
+cat__State/Province_Oklahoma,0.25138779592942456
+cat__State/Province_New Hampshire,-0.24722769268429082
+cat__State/Province_New York,0.2364617897796642
+cat__State/Province_Nevada,0.2169528548335971
+cat__State/Province_Maryland,0.2146765876943243
+cat__State/Province_Quebec,0.20762697287224746
+cat__State/Province_Wisconsin,-0.20401924079481262
+cat__State/Province_Louisiana,-0.19918670320531567
+cat__State/Province_West Virginia,-0.1963180387309207
+cat__State/Province_Illinois,0.1893830106985621
+cat__State/Province_Saskatchewan,-0.17609039108074764
+cat__Origin Factory_Sugar Shack,0.17518025115914834
+cat__State/Province_Indiana,0.1695636257575159
+cat__Origin Factory_The Other Factory,-0.15695454687392374
+cat__State/Province_Arizona,0.15664875223881725
+cat__State/Province_New Jersey,0.15375742988361113
+cat__State/Province_Kentucky,0.1254547027640197
+cat__Region_Atlantic,-0.12389269370969981
+cat__State/Province_Alabama,0.12182311279024337
+cat__State/Province_Rhode Island,0.10222976983528817
+cat__State/Province_Kansas,0.10095574090970946
+cat__State/Province_Georgia,-0.10076960024550292
+cat__State/Province_Iowa,-0.0981194737572293
+cat__Division_Sugar,-0.09353269529257534
+cat__State/Province_Washington,0.09051540316477696
+cat__State/Province_Mississippi,-0.08709803212056119
+cat__State/Province_Arkansas,0.08540815640690512
+cat__State/Province_California,-0.08402768945397296
+cat__Region_Pacific,0.08309644143237073
+cat__State/Province_Florida,0.08306579998830986
+cat__State/Province_Virginia,-0.07639759270331493
+cat__State/Province_Ohio,0.07134529400845925
+cat__Division_Other,0.06410543739196811
+cat__State/Province_South Carolina,0.05967411771003121
+cat__State/Province_Michigan,-0.053040354493433015
+cat__State/Province_Prince Edward Island,-0.052955854334736416
+cat__Origin Factory_Secret Factory,-0.04765296218612657
+cat__State/Province_Oregon,0.03643651124591389
+cat__Origin Factory_Wicked Choccy's,0.03626756966549265
+cat__State/Province_Massachusetts,0.032098470043193154
+cat__Division_Chocolate,0.029427257887667466
+cat__Region_Gulf,0.027742253821703793
+cat__State/Province_Pennsylvania,0.024364259092796315
+cat__State/Province_Tennessee,0.019153749071901364
+cat__State/Province_Texas,-0.01688622001512504
+cat__Region_Interior,0.013053998441455222
+num__OrderMonth,-0.011044013995681699
+cat__State/Province_Montana,-0.008585078846536297
+num__DistanceKm,0.006903829468117241
+cat__Origin Factory_Lot's O' Nuts,-0.006840311797096513
+num__Units,-0.004534594878385097
+cat__State/Province_North Carolina,-0.0033854566371978863

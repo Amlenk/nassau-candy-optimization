@@ -1,0 +1,180 @@
+{
+  "generated_seconds": 35.5,
+  "rows_modelled": 10192,
+  "lead_time_handling": {
+    "raw_range_days": [
+      904,
+      1642
+    ],
+    "calendar_offset_days": 173,
+    "reconstructed_range_days": [
+      0,
+      12
+    ],
+    "ship_mode_ordering_validates": true,
+    "outliers_removed": 2
+  },
+  "signal": {
+    "verdict": "Lead time is driven predominantly by Ship Mode: Ship Mode alone explains R2=0.627 out-of-fold, while distance+factory+region explain R2=0.000. Spatial levers therefore have limited leverage over lead time in this dataset.",
+    "dominant_driver": "Ship Mode",
+    "oof_r2": {
+      "Ship Mode only": 0.6267559579889463,
+      "Distance only": -0.00032505395983850605,
+      "Origin Factory only": -0.0002083438179019126,
+      "Region only": 0.00041211350487024845,
+      "State/Province only": 0.006683696090502678,
+      "Distance + Factory + Region": 0.0002306554911037928,
+      "Ship Mode + Distance + Factory + Region": 0.6264046225683124
+    },
+    "oof_r2_raw_target": {
+      "Ship Mode only": 0.00039505029817066273,
+      "Distance only": -0.00015158249832669668,
+      "Origin Factory only": -0.0008383019678537273,
+      "Region only": -0.0005412964074431592,
+      "State/Province only": -0.00018591898356690173,
+      "Distance + Factory + Region": -0.0015996166179967908,
+      "Ship Mode + Distance + Factory + Region": -0.001199379785704613
+    },
+    "spearman_distance_all": 0.0033037250740970644
+  },
+  "identifiability": {
+    "products_with_single_factory": 15,
+    "n_products": 15,
+    "cramers_v_product_factory": 1.0,
+    "verdict": "Product Name fully determines Origin Factory (Cramer's V = 1.000); a model that keys on Product Name cannot attribute any effect to the factory, so it cannot answer 'what if this product moved?'. The counterfactual-safe spec drops Product Name and represents the factory through DistanceKm plus factory identity."
+  },
+  "model": {
+    "Model": "GradientBoostingRegressor",
+    "Spec": "Counterfactual-Safe Spatial Spec",
+    "RMSE": 1.0800118583839866,
+    "MAE": 0.8966349766855908,
+    "R2": 0.6411324832697393,
+    "rationale": "GradientBoostingRegressor selected for the counterfactual simulator (OOF RMSE 1.080, MAE 0.897, R2 0.641). Rule: models within 1% of the best OOF RMSE (1.080, GradientBoostingRegressor) are treated as equivalent and the most interpretable wins (LinearRegression > GradientBoosting > RandomForest). LinearRegression is 1.5% worse, outside tolerance, so the accuracy edge is kept; interpretability is recovered through held-out permutation importance and partial-dependence style counterfactuals.",
+    "marginal_effect_days_per_1000km": -0.021480464047421627,
+    "benchmark": [
+      {
+        "Spec": "Reference",
+        "Model": "Global mean (Dummy)",
+        "RMSE": 1.8032031794475292,
+        "MAE": 1.4571477905405859,
+        "R2": -0.00038329358877819963,
+        "R2_fold_std": NaN
+      },
+      {
+        "Spec": "Reference",
+        "Model": "Ship-mode mean",
+        "RMSE": 1.1022932258119102,
+        "MAE": 0.9225699658382222,
+        "R2": 0.6261723863787332,
+        "R2_fold_std": NaN
+      },
+      {
+        "Spec": "Literal Spec Baseline",
+        "Model": "LinearRegression",
+        "RMSE": 1.1035479805821022,
+        "MAE": 0.922843744782408,
+        "R2": 0.6253208362827707,
+        "R2_fold_std": 0.003557779771881483
+      },
+      {
+        "Spec": "Literal Spec Baseline",
+        "Model": "RandomForestRegressor",
+        "RMSE": 1.1066433593223104,
+        "MAE": 0.9223427536619179,
+        "R2": 0.6232159881337394,
+        "R2_fold_std": 0.004903346631876837
+      },
+      {
+        "Spec": "Literal Spec Baseline",
+        "Model": "GradientBoostingRegressor",
+        "RMSE": 1.1048347875899032,
+        "MAE": 0.9217314244421284,
+        "R2": 0.6244465274446775,
+        "R2_fold_std": 0.004000017073090366
+      },
+      {
+        "Spec": "Counterfactual-Safe Spatial Spec",
+        "Model": "LinearRegression",
+        "RMSE": 1.0965558279885275,
+        "MAE": 0.9123359249150192,
+        "R2": 0.6300537781679292,
+        "R2_fold_std": 0.004424183686395419
+      },
+      {
+        "Spec": "Counterfactual-Safe Spatial Spec",
+        "Model": "RandomForestRegressor",
+        "RMSE": 1.0806032367128076,
+        "MAE": 0.8910295169642839,
+        "R2": 0.6407393680002744,
+        "R2_fold_std": 0.004753640652538513
+      },
+      {
+        "Spec": "Counterfactual-Safe Spatial Spec",
+        "Model": "GradientBoostingRegressor",
+        "RMSE": 1.0800118583839866,
+        "MAE": 0.8966349766855908,
+        "R2": 0.6411324832697393,
+        "R2_fold_std": 0.0039298454284726995
+      }
+    ]
+  },
+  "clustering": {
+    "route_k": 6,
+    "route_silhouette": {
+      "3": 0.18787265997509914,
+      "4": 0.21853960025235858,
+      "5": 0.22319015363177822,
+      "6": 0.24916979981465395
+    },
+    "route_labels": {
+      "0": "Long-haul & high-volume",
+      "1": "High-profit & low-volume",
+      "2": "Short-haul & high-volume",
+      "3": "Delay-prone & volatile",
+      "4": "Predictable & consistently slow",
+      "5": "Faster than service level & reliable"
+    },
+    "cell_k": 3,
+    "cell_silhouette": {
+      "3": 0.45911680788659287,
+      "4": 0.35952421874738383,
+      "5": 0.37394024604147225,
+      "6": 0.38109140044316336
+    },
+    "cell_labels": {
+      "0": "High-volume & high-margin",
+      "1": "Low-margin & low-volume",
+      "2": "High-profit & low-volume"
+    },
+    "route_low_volume": 101,
+    "cell_low_volume": 22
+  },
+  "kpis_default": {
+    "lead_time_reduction_pct": 0.23494670064184708,
+    "lead_time_reduction_days": 0.01077853379948728,
+    "distance_reduction_pct": 51.236143582012694,
+    "profit_impact_stability_pct": 109.79284374454743,
+    "profit_delta_usd": 7252.202126525615,
+    "freight_saving_usd": 9912.48221819717,
+    "share_moves_profit_safe_pct": 71.42857142857143,
+    "scenario_confidence": 0.8937335803079716,
+    "coverage_revenue_pct": 99.17624165440886,
+    "coverage_orders_pct": 99.42676649508657,
+    "coverage_products_pct": 53.333333333333336,
+    "slices_evaluated": 53,
+    "slices_validated": 31,
+    "reassignments": 14,
+    "reassignments_validated": 13,
+    "high_risk_reassignments": 4
+  },
+  "default_speed_weight": 0.5,
+  "assumptions_default": {
+    "freight_cost_per_unit_mile": 0.0004,
+    "transition_cost_per_move": 250.0,
+    "division_mismatch_penalty_pct": 0.15,
+    "capacity_growth_limit": 1.5,
+    "min_material_gain_days": 0.1,
+    "min_confidence": 0.5,
+    "min_slice_orders": 10
+  }
+}

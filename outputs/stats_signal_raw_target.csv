@@ -1,0 +1,8 @@
+Spec,Target,OOF_R2
+Ship Mode only,LeadTimeDaysRaw,0.00039505029817066273
+Distance only,LeadTimeDaysRaw,-0.00015158249832669668
+Origin Factory only,LeadTimeDaysRaw,-0.0008383019678537273
+Region only,LeadTimeDaysRaw,-0.0005412964074431592
+State/Province only,LeadTimeDaysRaw,-0.00018591898356690173
+Distance + Factory + Region,LeadTimeDaysRaw,-0.0015996166179967908
+Ship Mode + Distance + Factory + Region,LeadTimeDaysRaw,-0.001199379785704613
