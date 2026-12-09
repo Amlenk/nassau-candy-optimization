@@ -2,6 +2,8 @@
 
 Author: **Aman Lenka**
 
+**Live app:** https://candyoptimizationamlenk.streamlit.app/
+
 This is an end-to-end decision system for Nassau Candy Distributor. It runs in five steps:
 
 1. Audit the order data.
